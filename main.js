@@ -11,6 +11,9 @@ let persona = {
 for (let dato in persona){
     console.log(dato);
 }
+console.log(persona.nombre);
+console.log(persona.edad);
+console.log(persona.ciudad)
 
 /*2. Modificar propiedades
 Enunciado:
@@ -25,6 +28,7 @@ persona.profesion = "Doctor";
 for (let dato in persona){
     console.log(dato);
 }
+console.log(persona);
 
 /*3. Objeto Libro
 Enunciado:
@@ -36,7 +40,7 @@ let libro = {
     titulo: "El señor del anillo",
     autor: "Pablo",
     añoPublicacion: "10-10-2024",
-    resumen: () => console.log(`El libro ${libro.titulo} fue escrito por ${libro.autor} en ${libro.añoPublicacion}`)
+    resumen: () => { return `El libro ${libro.titulo} fue escrito por ${libro.autor} en ${libro.añoPublicacion}.`}
 }
 console.log(libro.resumen());
 
@@ -45,6 +49,10 @@ Enunciado:
 Crea un array llamado estudiantes que contenga tres objetos. 
 Cada objeto debe representar un estudiante con las propiedades: 
 nombre, edad, y notaFinal. Luego, recorre el array e imprime el nombre y la nota final de cada estudiante.*/
+
+// igual tambien seria mejor hacer obejtos estudiantes dentro de un array en vez de un obejeto con arrays.
+// luego probarlo
+//tambien hacerlo con el for each en lugar de for
 let estudiantes = {
     nombres: ["pablo", "juan","pedro"],
     edades: [13, 14, 15],
@@ -52,7 +60,7 @@ let estudiantes = {
 }
 for (let i = 0; i < estudiantes.nombres.length; ++i) {
     console.log(`La nota de ${estudiantes.nombres[i]} es ${estudiantes.notasFinales[i]}`);
-}
+};
 
 /*5. Método para calcular la edad
 Enunciado:
@@ -78,7 +86,7 @@ let coche = {
     anio: "2010",
     velocidad: 180,
     acelerar: () => coche.velocidad += 10,
-    disminuir: () => coche.velocidad > 0 ? coche.velocidad -= 10 : console.log("no puedes tener velocidad negativa")
+    disminuir: () => coche.velocidad >= 10 ? coche.velocidad -= 10 : coche.velocidad = 0 //correccion
 }
 console.log(coche.acelerar());
 console.log(coche.acelerar());
@@ -137,7 +145,7 @@ let cuentaBancaria = {
     titular: "Pedro",
     saldo: 1500,
     depositar: (monto) => cuentaBancaria.saldo += monto,
-    retirar: (monto) => monto < cuentaBancaria.saldo ? cuentaBancaria.saldo -= monto : console.log("no puedes tener velocidad negativa")
+    retirar: (monto) => monto < cuentaBancaria.saldo ? cuentaBancaria.saldo -= monto : console.log("no puedes retirar tanto")
 }
 console.log(cuentaBancaria.depositar(10));
 console.log(cuentaBancaria.depositar(100));
